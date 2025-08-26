@@ -13,7 +13,8 @@ export default function Home() {
       baths: 3,
       area: "2,500 sq ft",
       image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&h=300&fit=crop",
-      type: "Villa"
+      type: "Villa",
+      auction: false
     },
     {
       id: 2,
@@ -24,7 +25,9 @@ export default function Home() {
       baths: 2,
       area: "1,800 sq ft",
       image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop",
-      type: "Apartment"
+      type: "Apartment",
+      auction: true,
+      auctionEnd: "2 days left"
     },
     {
       id: 3,
@@ -35,30 +38,36 @@ export default function Home() {
       baths: 2,
       area: "3,000 sq ft",
       image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop",
-      type: "Commercial"
+      type: "Commercial",
+      auction: true,
+      auctionEnd: "5 hours left"
     }
   ];
 
   const services = [
     {
-      title: "Property Sales",
-      description: "Find your dream home with our extensive property listings",
-      icon: "🏠"
+      title: "Become a Broker",
+      description: "Create wealth by becoming your area's trusted real estate broker today",
+      icon: "💼",
+      highlight: true
     },
     {
-      title: "Property Rental",
-      description: "Rent residential and commercial properties hassle-free",
-      icon: "🔑"
+      title: "Daily Auctions",
+      description: "Engage in nearby property auctions daily and discover amazing deals",
+      icon: "🔨",
+      highlight: true
     },
     {
-      title: "Investment Advisory",
-      description: "Expert advice on real estate investment opportunities",
-      icon: "📈"
+      title: "Area Expertise",
+      description: "Have a renowned idea of your area and help others find perfect properties",
+      icon: "🗺️",
+      highlight: true
     },
     {
-      title: "Property Management",
-      description: "Complete property management solutions for owners",
-      icon: "🏢"
+      title: "Buy • Sell • Rent • Auction",
+      description: "Complete real estate solutions - all for just ₹100 fees",
+      icon: "🏠",
+      highlight: false
     }
   ];
 
@@ -66,27 +75,27 @@ export default function Home() {
   const heroSlides = [
     {
       image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&h=1080&fit=crop",
-      title: "Find Your Dream",
-      subtitle: "Property",
-      description: "Discover luxury homes and premium properties in Delhi NCR's most sought-after locations."
+      title: "Create Wealth Today",
+      subtitle: "Be Your Area's Broker",
+      description: "Join thousands of successful brokers earning crores through real estate. Start your journey with just ₹100!"
     },
     {
       image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&h=1080&fit=crop",
-      title: "Invest in Your",
-      subtitle: "Future",
-      description: "Build wealth through strategic real estate investments with expert guidance and support."
+      title: "Daily Property",
+      subtitle: "Auctions",
+      description: "Engage in nearby property auctions daily and discover incredible investment opportunities."
     },
     {
       image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&h=1080&fit=crop",
-      title: "Experience Luxury",
-      subtitle: "Living",
-      description: "Step into elegantly designed spaces that redefine comfort and sophistication."
+      title: "Win Lands Worth",
+      subtitle: "Crores Every Sunday",
+      description: "Register now for our lucky draw and stand a chance to win properties worth crores and even more!"
     },
     {
       image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920&h=1080&fit=crop",
-      title: "Your Perfect",
-      subtitle: "Home Awaits",
-      description: "From cozy apartments to sprawling villas, find the space that feels like home."
+      title: "Everything for",
+      subtitle: "₹100 Only",
+      description: "Buy • Sell • Rent • Auction - Complete real estate services at an unbeatable price."
     }
   ];
 
@@ -95,7 +104,7 @@ export default function Home() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000); // Change slide every 5 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [heroSlides.length]);
@@ -108,9 +117,8 @@ export default function Home() {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   };
 
-  const handleGenerateQuery = () => {
-    // Replace this URL with your actual Google Form URL
-    window.open('https://forms.google.com/your-form-link', '_blank');
+  const handleRegisterNow = () => {
+    window.open('https://forms.google.com/your-registration-form', '_blank');
   };
 
   return (
@@ -129,7 +137,7 @@ export default function Home() {
               className="w-full h-full bg-cover bg-center bg-no-repeat"
               style={{ backgroundImage: `url(${slide.image})` }}
             />
-            <div className="absolute inset-0 bg-black/50" />
+            <div className="absolute inset-0 bg-black/60" />
           </div>
         ))}
 
@@ -148,59 +156,59 @@ export default function Home() {
                   {heroSlides[currentSlide].description}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
-                    View Properties
+                  <button className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-black font-bold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                    💰 Start Earning Today
                   </button>
                   <button className="border-2 border-white hover:bg-white hover:text-blue-900 font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105">
-                    Contact Us
+                    🔨 View Auctions
                   </button>
                 </div>
               </div>
               
               <div className="relative">
-                <div className="bg-gradient-to-br from-purple-600/20 via-pink-600/20 to-yellow-500/20 backdrop-blur-sm rounded-2xl p-8 border border-white/30 shadow-2xl">
+                <div className="bg-gradient-to-br from-green-600/30 via-yellow-600/30 to-red-600/30 backdrop-blur-sm rounded-2xl p-8 border border-white/30 shadow-2xl">
                   <div className="text-center">
-                    <div className="text-6xl mb-4 animate-bounce">🎉</div>
-                    <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-yellow-400 to-pink-400 bg-clip-text text-transparent">
-                      Win Exciting Prizes!
+                    <div className="text-6xl mb-4 animate-bounce">🏆</div>
+                    <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-yellow-400 to-green-400 bg-clip-text text-transparent">
+                      MEGA LUCKY DRAW!
                     </h3>
+                    <div className="bg-red-600 text-white px-4 py-2 rounded-full mb-4 font-bold">
+                      EVERY SUNDAY
+                    </div>
                     <p className="text-lg mb-6 text-gray-200">
-                      Generate a query with your unique token and stand a chance to win amazing rewards!
+                      Win Lands Worth <span className="text-3xl font-bold text-yellow-400">CRORES</span> and Even More!
                     </p>
                     
                     <div className="bg-white/10 rounded-lg p-6 mb-6 border-2 border-dashed border-yellow-400/50">
-                      <div className="text-4xl mb-2">🎯</div>
-                      <h4 className="text-lg font-semibold text-yellow-400 mb-2">How It Works:</h4>
+                      <div className="text-4xl mb-2">💎</div>
+                      <h4 className="text-lg font-semibold text-yellow-400 mb-2">Amazing Prizes:</h4>
                       <ul className="text-sm text-gray-300 space-y-1 text-left">
-                        <li>• Click the button below</li>
-                        <li>• Fill out the Google Form</li>
-                        <li>• Get your unique token</li>
-                        <li>• Win exciting prizes!</li>
+                        <li>• Premium Land Properties</li>
+                        <li>• Cash Prizes Worth Crores</li>
+                        <li>• Luxury Villas & Apartments</li>
+                        <li>• Commercial Spaces</li>
+                        <li>• And Much More!</li>
                       </ul>
                     </div>
 
-                    <div className="flex justify-center mb-6">
-                      <div className="flex space-x-2">
-                        <span className="text-2xl">🏆</span>
-                        <span className="text-2xl">💎</span>
-                        <span className="text-2xl">🎁</span>
-                        <span className="text-2xl">💰</span>
-                      </div>
+                    <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-4 mb-6">
+                      <div className="text-2xl font-bold">Only ₹100</div>
+                      <div className="text-sm">For Everything!</div>
                     </div>
 
                     <button 
-                      onClick={handleGenerateQuery}
-                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl border-2 border-white/20"
+                      onClick={handleRegisterNow}
+                      className="w-full bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl border-2 border-white/20"
                     >
                       <span className="flex items-center justify-center">
-                        <span className="mr-2">✨</span>
-                        Generate Query & Win Prizes
-                        <span className="ml-2">🚀</span>
+                        <span className="mr-2">🎯</span>
+                        REGISTER NOW & WIN BIG
+                        <span className="ml-2">💰</span>
                       </span>
                     </button>
                     
-                    <p className="text-xs text-gray-400 mt-3">
-                      * Terms and conditions apply
+                    <p className="text-xs text-gray-400 mt-3 animate-pulse">
+                      ⏰ Next draw this Sunday! Don't miss out!
                     </p>
                   </div>
                 </div>
@@ -239,36 +247,54 @@ export default function Home() {
         </button>
       </section>
 
+      {/* Price Banner */}
+      <section className="bg-gradient-to-r from-green-600 via-blue-600 to-purple-600 py-8 px-8">
+        <div className="max-w-7xl mx-auto text-center text-white">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+            <div className="text-4xl font-bold animate-bounce">
+              ₹100 ONLY
+            </div>
+            <div className="text-xl">
+              <span className="font-semibold">Buy • Sell • Rent • Auction</span>
+              <div className="text-sm opacity-80">Everything at one price!</div>
+            </div>
+            <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105">
+              Get Started Now
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section className="bg-gray-100 py-16 px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="transform hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold text-blue-900 mb-2">500+</div>
-              <div className="text-gray-600">Properties Sold</div>
+              <div className="text-4xl font-bold text-blue-900 mb-2">2000+</div>
+              <div className="text-gray-600">Active Brokers</div>
             </div>
             <div className="transform hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold text-blue-900 mb-2">15+</div>
-              <div className="text-gray-600">Years Experience</div>
+              <div className="text-4xl font-bold text-green-600 mb-2">Daily</div>
+              <div className="text-gray-600">Property Auctions</div>
             </div>
             <div className="transform hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold text-blue-900 mb-2">1000+</div>
-              <div className="text-gray-600">Happy Clients</div>
+              <div className="text-4xl font-bold text-red-600 mb-2">₹10Cr+</div>
+              <div className="text-gray-600">Weekly Prizes</div>
             </div>
             <div className="transform hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold text-blue-900 mb-2">50+</div>
-              <div className="text-gray-600">Areas Covered</div>
+              <div className="text-4xl font-bold text-purple-600 mb-2">100+</div>
+              <div className="text-gray-600">Sunday Winners</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Properties */}
+      {/* Live Auctions & Featured Properties */}
       <section className="py-20 px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Featured Properties</h2>
-            <p className="text-xl text-gray-600">Discover our handpicked selection of premium properties</p>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Live Auctions & Featured Properties</h2>
+            <p className="text-xl text-gray-600">Bid now or buy directly - your choice!</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -281,14 +307,25 @@ export default function Home() {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
-                      {property.type}
+                    <span className={`px-3 py-1 rounded-full text-sm font-bold ${
+                      property.auction 
+                        ? 'bg-red-600 text-white animate-pulse' 
+                        : 'bg-blue-600 text-white'
+                    }`}>
+                      {property.auction ? '🔨 LIVE AUCTION' : property.type}
                     </span>
                   </div>
+                  {property.auction && (
+                    <div className="absolute top-4 right-4 bg-yellow-500 text-black px-2 py-1 rounded text-xs font-bold">
+                      ⏰ {property.auctionEnd}
+                    </div>
+                  )}
                   <div className="absolute top-4 right-4">
-                    <button className="bg-white/80 p-2 rounded-full hover:bg-white transition-all duration-300 transform hover:scale-110">
-                      ❤️
-                    </button>
+                    {!property.auction && (
+                      <button className="bg-white/80 p-2 rounded-full hover:bg-white transition-all duration-300 transform hover:scale-110">
+                        ❤️
+                      </button>
+                    )}
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
                 </div>
@@ -310,21 +347,37 @@ export default function Home() {
                   </div>
                   
                   <div className="flex gap-3">
-                    <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-all duration-300 transform hover:scale-105">
-                      View Details
-                    </button>
-                    <button className="flex-1 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white py-2 rounded-lg transition-all duration-300 transform hover:scale-105">
-                      Contact Agent
-                    </button>
+                    {property.auction ? (
+                      <>
+                        <button className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition-all duration-300 transform hover:scale-105 font-bold">
+                          🔨 Place Bid
+                        </button>
+                        <button className="flex-1 border border-red-600 text-red-600 hover:bg-red-600 hover:text-white py-2 rounded-lg transition-all duration-300 transform hover:scale-105">
+                          Watch Live
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-all duration-300 transform hover:scale-105">
+                          View Details
+                        </button>
+                        <button className="flex-1 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white py-2 rounded-lg transition-all duration-300 transform hover:scale-105">
+                          Contact Agent
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
             ))}
           </div>
           
-          <div className="text-center mt-12">
+          <div className="text-center mt-12 flex gap-4 justify-center">
+            <button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+              🔨 View All Auctions
+            </button>
             <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
-              View All Properties
+              🏠 View All Properties
             </button>
           </div>
         </div>
@@ -334,18 +387,28 @@ export default function Home() {
       <section className="bg-gray-50 py-20 px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
-            <p className="text-xl text-gray-600">Comprehensive real estate solutions for all your needs</p>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Choose Us?</h2>
+            <p className="text-xl text-gray-600">Everything you need to succeed in real estate</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {services.map((service, index) => (
-              <div key={index} className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 text-center transform hover:-translate-y-2">
+              <div key={index} className={`p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 text-center transform hover:-translate-y-2 ${
+                service.highlight 
+                  ? 'bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200' 
+                  : 'bg-white'
+              }`}>
                 <div className="text-4xl mb-4 transform hover:scale-110 transition-transform duration-300">{service.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{service.title}</h3>
+                <h3 className={`text-xl font-semibold mb-3 ${
+                  service.highlight ? 'text-blue-900' : 'text-gray-900'
+                }`}>{service.title}</h3>
                 <p className="text-gray-600 mb-6">{service.description}</p>
-                <button className="text-blue-600 hover:text-blue-800 font-semibold transition-colors duration-300">
-                  Learn More →
+                <button className={`font-semibold transition-colors duration-300 ${
+                  service.highlight 
+                    ? 'text-blue-600 hover:text-blue-800' 
+                    : 'text-blue-600 hover:text-blue-800'
+                }`}>
+                  {service.highlight ? 'Get Started →' : 'Learn More →'}
                 </button>
               </div>
             ))}
@@ -353,22 +416,84 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-blue-900 text-white py-20 px-8 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-800 to-purple-900" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Find Your Dream Property?</h2>
-          <p className="text-xl text-gray-200 mb-8">
-            Let our experienced team help you navigate the real estate market and find the perfect property that meets your needs and budget.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
-              
-            </button>
-            <button className="border-2 border-white hover:bg-white hover:text-blue-900 font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105">
-              📧 Email Us
-            </button>
+      {/* Broker Opportunity Section */}
+      <section className="bg-gradient-to-r from-purple-900 via-blue-900 to-green-900 text-white py-20 px-8 relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-5xl font-bold mb-6">
+                Become a <span className="text-yellow-400">Millionaire Broker</span>
+              </h2>
+              <div className="space-y-4 text-xl">
+                <div className="flex items-center">
+                  <span className="text-2xl mr-3">✅</span>
+                  Create wealth by being your area's real estate expert
+                </div>
+                <div className="flex items-center">
+                  <span className="text-2xl mr-3">✅</span>
+                  Engage in daily property auctions
+                </div>
+                <div className="flex items-center">
+                  <span className="text-2xl mr-3">✅</span>
+                  Build renowned knowledge of your locality
+                </div>
+                <div className="flex items-center">
+                  <span className="text-2xl mr-3">✅</span>
+                  Earn crores through commissions and deals
+                </div>
+              </div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+              <div className="text-center">
+                <div className="text-6xl mb-4">💰</div>
+                <h3 className="text-3xl font-bold mb-6 text-yellow-400">Start Today!</h3>
+                <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-4 mb-6">
+                  <div className="text-3xl font-bold">₹100</div>
+                  <div className="text-sm">Registration Fee Only</div>
+                </div>
+                <button className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-black font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                  💼 Become a Broker Now
+                </button>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Sunday Winners Section */}
+      <section className="bg-gradient-to-r from-red-600 to-pink-600 text-white py-16 px-8">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-8">🏆 SUNDAY WINNERS ANNOUNCEMENT</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+              <div className="text-4xl mb-3">🥇</div>
+              <h3 className="text-2xl font-bold mb-2">FIRST PRIZE</h3>
+              <div className="text-3xl font-bold text-yellow-300">₹5 CRORES</div>
+              <div className="text-sm mt-2">+ Premium Land Property</div>
+            </div>
+            <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+              <div className="text-4xl mb-3">🥈</div>
+              <h3 className="text-2xl font-bold mb-2">SECOND PRIZE</h3>
+              <div className="text-3xl font-bold text-yellow-300">₹2 CRORES</div>
+              <div className="text-sm mt-2">+ Luxury Villa</div>
+            </div>
+            <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+              <div className="text-4xl mb-3">🥉</div>
+              <h3 className="text-2xl font-bold mb-2">THIRD PRIZE</h3>
+              <div className="text-3xl font-bold text-yellow-300">₹1 CRORE</div>
+              <div className="text-sm mt-2">+ Modern Apartment</div>
+            </div>
+          </div>
+          <div className="text-xl mb-6 animate-pulse">
+            ⏰ Next Draw: This Sunday at 8 PM
+          </div>
+          <button 
+            onClick={handleRegisterNow}
+            className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-12 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 text-xl"
+          >
+            🎯 REGISTER FOR NEXT DRAW
+          </button>
         </div>
       </section>
 
@@ -379,40 +504,38 @@ export default function Home() {
             <div>
               <div className="flex items-center mb-4">
                 <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mr-3">
-                  <span className="text-white font-bold text-lg">A</span>
+                  <span className="text-white font-bold text-lg">B</span>
                 </div>
-                <span className="text-xl font-bold">Aggarwal Real Estate</span>
+                <span className="text-xl font-bold">Bidestate</span>
               </div>
               <p className="text-gray-400 mb-4">
-                Your trusted partner in real estate for over 15 years. We help you find the perfect property in Delhi NCR.
+                Your gateway to real estate success. Win big, earn more, and create wealth with us!
               </p>
-              <div className="flex space-x-4">
-                <span className="text-2xl cursor-pointer hover:text-blue-400 transition-colors duration-300">📘</span>
-                <span className="text-2xl cursor-pointer hover:text-blue-400 transition-colors duration-300">📸</span>
-                <span className="text-2xl cursor-pointer hover:text-blue-400 transition-colors duration-300">🐦</span>
-                <span className="text-2xl cursor-pointer hover:text-blue-400 transition-colors duration-300">💼</span>
+              <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-3 mb-4">
+                <div className="text-lg font-bold">₹100 for Everything!</div>
+                <div className="text-sm opacity-80">Buy • Sell • Rent • Auction</div>
               </div>
             </div>
             
             <div>
               <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Properties</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">About Us</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Services</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Contact</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Blog</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">🔨 Live Auctions</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">💼 Become Broker</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">🏆 Lucky Draw</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">🏠 Properties</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">📞 Contact</a></li>
               </ul>
             </div>
             
             <div>
               <h3 className="text-lg font-semibold mb-4">Services</h3>
               <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Property Sales</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Property Buying</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Property Selling</a></li>
                 <li><a href="#" className="hover:text-white transition-colors duration-300">Property Rental</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Investment Advisory</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Property Management</a></li>
-                <li><a href="#" className="hover:text-white transition-colors duration-300">Legal Support</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Property Auction</a></li>
+                <li><a href="#" className="hover:text-white transition-colors duration-300">Broker Training</a></li>
               </ul>
             </div>
             
@@ -423,20 +546,22 @@ export default function Home() {
                   📍 <span className="ml-2">123 Business District, Gurgaon, Haryana</span>
                 </li>
                 <li className="flex items-center hover:text-white transition-colors duration-300">
+                  📧 <span className="ml-2">info@bidestate.com</span>
+                </li>
+                <li className="flex items-center hover:text-white transition-colors duration-300">
                   📞 <span className="ml-2">+91 98765 43210</span>
                 </li>
                 <li className="flex items-center hover:text-white transition-colors duration-300">
-                  📧 <span className="ml-2">info@aggarwalrealestate.com</span>
-                </li>
-                <li className="flex items-center hover:text-white transition-colors duration-300">
-                  🌐 <span className="ml-2">www.aggarwalrealestate.com</span>
+                  🌐 <span className="ml-2">www.bidestate.com</span>
                 </li>
               </ul>
             </div>
           </div>
           
+         
+          
           <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 Aggarwal Real Estate. All rights reserved. | Designed with ❤️ in India</p>
+            <p>&copy; 2024 Bidestate. All rights reserved. | Designed with ❤️ in India</p>
           </div>
         </div>
       </footer>

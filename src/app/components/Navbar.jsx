@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Menu, X, ChevronDown, Phone, Mail, MapPin, Heart, Trophy, Award, Users, Star, Target } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, Heart, Trophy, Award, Users, Star, Target, Home, Building } from 'lucide-react';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -68,18 +68,10 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-2">
-              <Phone className="h-4 w-4" />
-              <span>+91 98765-43210</span>
-            </div>
-            <div className="flex items-center space-x-2">
               <Mail className="h-4 w-4" />
-              <span>info@aggarwalrealestate.com</span>
+              <span>contact.Bidestate@gmail.com</span>
             </div>
-            <div className="flex items-center space-x-2">
-              <MapPin className="h-4 w-4" />
-              <span>Serving Delhi NCR</span>
-            </div>
-          </div> b  0
+          </div>
           <div className="flex items-center space-x-4">
             <span className="text-yellow-400">✨ 15+ Years of Excellence</span>
           </div>
@@ -95,12 +87,19 @@ const Navbar = () => {
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <div className="flex items-center">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
-                    <span className="text-white font-bold text-xl">A</span>
+                  <div className="relative w-14 h-14 bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    {/* Building Icon */}
+                    <div className="relative">
+                      <Building className="h-8 w-8 text-white" />
+                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+                    </div>
+                    {/* Decorative elements */}
+                    <div className="absolute top-1 left-1 w-2 h-2 bg-white/30 rounded-full"></div>
+                    <div className="absolute bottom-1 right-1 w-1.5 h-1.5 bg-white/20 rounded-full"></div>
                   </div>
-                  <div className="ml-3">
+                  <div className="ml-4">
                     <div className="text-2xl font-bold bg-gradient-to-r from-blue-800 to-purple-700 bg-clip-text text-transparent">
-                      Aggarwal Real Estate
+                      Bidestate
                     </div>
                     <div className="text-xs text-gray-500 font-medium tracking-wide">
                       Your Dream Property Partner
@@ -245,7 +244,7 @@ const Navbar = () => {
                 <div className="flex flex-col space-y-3 px-4">
                   <button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center">
                     <Phone className="h-4 w-4 mr-2" />
-                    Call: +91 98765-43210
+                    Call Now
                   </button>
                   <button className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center">
                     <Mail className="h-4 w-4 mr-2" />
