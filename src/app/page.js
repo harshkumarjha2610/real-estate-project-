@@ -549,7 +549,7 @@ export default function Home() {
                   📧 <span className="ml-2">info@bidestate.com</span>
                 </li>
                 <li className="flex items-center hover:text-white transition-colors duration-300">
-                  📞 <span className="ml-2">+91 98765 43210</span>
+                  📞 <span className="ml-2">+91 8920669639</span>
                 </li>
                 <li className="flex items-center hover:text-white transition-colors duration-300">
                   🌐 <span className="ml-2">www.bidestate.com</span>
