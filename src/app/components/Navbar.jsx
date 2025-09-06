@@ -2,14 +2,23 @@
 
 import React, { useState } from 'react';
 import { Menu, X, ChevronDown, Phone, Mail, MapPin, Heart, Trophy, Award, Users, Star, Target, Home, Building } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const router = useRouter();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleDropdown = (dropdownName) => {
     setOpenDropdown(openDropdown === dropdownName ? null : dropdownName);
+  };
+
+  // Navigation handler function
+  const handleNavigation = (href) => {
+    router.push(href);
+    setIsMenuOpen(false); // Close mobile menu after navigation
+    setOpenDropdown(null); // Close dropdown after navigation
   };
 
   const navItems = [
@@ -86,22 +95,33 @@ const Navbar = () => {
             {/* Logo */}
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <div className="flex items-center">
-                  <div className="relative w-14 h-14 bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-300">
-                    {/* Building Icon */}
-                    <div className="relative">
-                      <Building className="h-8 w-8 text-white" />
-                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+                <div className="flex items-center group cursor-pointer" onClick={() => handleNavigation('/')}>
+                  {/* Custom Logo Container */}
+                  <div className="relative w-16 h-16 bg-gradient-to-br from-slate-50 to-gray-100 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 border border-gray-200/50">
+                    {/* Logo Image */}
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden">
+                      <img
+                        src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/161aaa8f-9e13-410a-9346-087bb6a7b7cf.png"
+                        alt="Bidestate Logo"
+                        width={48}
+                        height={48}
+                        className="object-cover"
+                      />
                     </div>
-                    {/* Decorative elements */}
-                    <div className="absolute top-1 left-1 w-2 h-2 bg-white/30 rounded-full"></div>
-                    <div className="absolute bottom-1 right-1 w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+                    
+                    {/* Subtle decorative elements */}
+                    <div className="absolute top-2 right-2 w-2 h-2 bg-blue-500 rounded-full animate-pulse opacity-70"></div>
+                    <div className="absolute bottom-2 left-2 w-1.5 h-1.5 bg-orange-400 rounded-full opacity-50"></div>
+                    
+                    {/* Hover effect overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </div>
+                  
                   <div className="ml-4">
-                    <div className="text-2xl font-bold bg-gradient-to-r from-blue-800 to-purple-700 bg-clip-text text-transparent">
+                    <div className="text-2xl font-bold bg-gradient-to-r from-blue-800 via-blue-700 to-purple-700 bg-clip-text text-transparent group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300">
                       Bidestate
                     </div>
-                    <div className="text-xs text-gray-500 font-medium tracking-wide">
+                    <div className="text-xs text-gray-500 font-medium tracking-wide group-hover:text-gray-600 transition-colors duration-300">
                       Your Dream Property Partner
                     </div>
                   </div>
@@ -129,30 +149,29 @@ const Navbar = () => {
                           <div className="absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-2xl ring-1 ring-gray-200 border-t-2 border-blue-600 animate-in slide-in-from-top-2 duration-200 z-50">
                             <div className="py-3">
                               {item.dropdownItems?.map((dropdownItem, dropIndex) => (
-                                <a
+                                <button
                                   key={dropIndex}
-                                  href={dropdownItem.href}
-                                  className="group flex items-center px-5 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-700 transition-all duration-200"
-                                  onClick={() => setOpenDropdown(null)}
+                                  onClick={() => handleNavigation(dropdownItem.href)}
+                                  className="w-full group flex items-center px-5 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 hover:text-blue-700 transition-all duration-200"
                                 >
                                   <span className="mr-3">{dropdownItem.icon}</span>
                                   <div>
-                                    <div className="font-medium group-hover:text-blue-700">{dropdownItem.name}</div>
+                                    <div className="font-medium group-hover:text-blue-700 text-left">{dropdownItem.name}</div>
                                   </div>
-                                </a>
+                                </button>
                               ))}
                             </div>
                           </div>
                         )}
                       </div>
                     ) : (
-                      <a
-                        href={item.href}
+                      <button
+                        onClick={() => handleNavigation(item.href)}
                         className="text-gray-700 hover:text-blue-600 px-4 py-3 text-sm font-semibold transition-all duration-200 rounded-lg hover:bg-blue-50 relative group"
                       >
                         {item.name}
                         <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200"></span>
-                      </a>
+                      </button>
                     )}
                   </div>
                 ))}
@@ -173,12 +192,18 @@ const Navbar = () => {
               
               <div className="w-px h-6 bg-gray-300"></div>
               
-              <button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+              <button 
+                onClick={() => handleNavigation('/contact')}
+                className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105"
+              >
                 <Phone className="h-4 w-4 mr-2" />
                 Call Now
               </button>
               
-              <button className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+              <button 
+                onClick={() => handleNavigation('/contact')}
+                className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center shadow-lg hover:shadow-xl transform hover:scale-105"
+              >
                 <Mail className="h-4 w-4 mr-2" />
                 Get Quote
               </button>
@@ -214,27 +239,25 @@ const Navbar = () => {
                       {openDropdown === item.name && (
                         <div className="pl-4 space-y-1 bg-gray-50 rounded-lg mt-1 mx-2">
                           {item.dropdownItems?.map((dropdownItem, dropIndex) => (
-                            <a
+                            <button
                               key={dropIndex}
-                              href={dropdownItem.href}
-                              className="text-gray-600 hover:text-blue-600 hover:bg-white flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200"
-                              onClick={() => setOpenDropdown(null)}
+                              onClick={() => handleNavigation(dropdownItem.href)}
+                              className="w-full text-gray-600 hover:text-blue-600 hover:bg-white flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200"
                             >
                               <span className="mr-3">{dropdownItem.icon}</span>
                               {dropdownItem.name}
-                            </a>
+                            </button>
                           ))}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <a
-                      href={item.href}
-                      className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-4 py-3 text-base font-semibold transition-all duration-200 rounded-lg"
-                      onClick={() => setIsMenuOpen(false)}
+                    <button
+                      onClick={() => handleNavigation(item.href)}
+                      className="w-full text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-4 py-3 text-base font-semibold transition-all duration-200 rounded-lg text-left"
                     >
                       {item.name}
-                    </a>
+                    </button>
                   )}
                 </div>
               ))}
@@ -242,11 +265,17 @@ const Navbar = () => {
               {/* Mobile Actions */}
               <div className="pt-4 pb-3 border-t border-gray-200">
                 <div className="flex flex-col space-y-3 px-4">
-                  <button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center">
+                  <button 
+                    onClick={() => handleNavigation('/contact')}
+                    className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center"
+                  >
                     <Phone className="h-4 w-4 mr-2" />
                     Call Now
                   </button>
-                  <button className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center">
+                  <button 
+                    onClick={() => handleNavigation('/contact')}
+                    className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center"
+                  >
                     <Mail className="h-4 w-4 mr-2" />
                     Get Free Quote
                   </button>
